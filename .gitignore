@@ -1,0 +1,12 @@
+/node_modules/
+/source/_drafts/
+/db.json
+/public/
+/.deploy_git/
+*.log
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db
+desktop.ini

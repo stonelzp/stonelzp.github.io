@@ -22,13 +22,18 @@ permalink_defaults:
 
 # Directory
 source_dir: source
-public_dir: public
+# Dedicated output directory beside the source checkout.
+public_dir: ../build
 tag_dir: tags
 archive_dir: archives
 category_dir: categories
 code_dir: downloads/code
 i18n_dir: :lang
-skip_render: README.md
+exclude:
+  - README.md
+# Hexo 3 can copy attachments even when the draft page itself is hidden.
+ignore:
+  - '**/_drafts'
 
 # Writing
 new_post_name: :title.md # File name of new posts
@@ -77,12 +82,8 @@ pagination_dir: page
 ## Themes: https://hexo.io/themes/
 theme: next
 
-# Deployment
-## Docs: https://hexo.io/docs/deployment.html
-deploy:
-  type: git
-  repo: https://github.com/stonelzp/stonelzp.github.io.git
-  branch: master
+# Publishing is handled by tools/deploy.js. Disable the old force-push deployer.
+deploy: []
 
 # Search
 search:
