@@ -11,13 +11,10 @@ tags:
 categories:
 - 备忘
 
-description: 今后准备认真的做好自己Blog的维护，于是记下一些平常虽然想用但是嫌麻烦的使用方法，以备自己随时查找。为了自己今后能更好的自定义自己的博客内容和格式。
+description: 记录Blog的维护，以备自己随时查找。
 
 ---
-
-自从发现自己写的东西被人原封不动的复制粘贴扔到了CSDN之后，曾经一度想要废了这个博客，写博客对我来说就是一个记笔记的过程，记录自己工作中遇到的问题和解决过程，顺便写写自己的心得什么的，就是很随意。未想着给别人看，但是要是写的某一个地方帮上了某个地方的某个人也是好事情，哪怕不知道有没有，但也是一种安慰了。所以博客自建成起，就根本没设置什么自欺欺人的评论功能点赞功能。也没想着会有。
-
-但是整篇文章直接贴走，连个转载链接都不留是不是就有些过分了，生气不可避免了但是也只是只能无能狂怒了。去CSDN注册个账户举报？说到底对于我去CSDN注册账户这件事情都很抵触。算了，就算了吧。
+经过多次的环境变迁，为了能让博客环境迁移更无脑一些，多在这里写下更新的步骤。
 
 <!--more-->
 
@@ -35,6 +32,7 @@ description: 今后准备认真的做好自己Blog的维护，于是记下一些
 - 2021/02/19 : 把博客的配置及源文件上传到了Github仓库分支方便多台PC整理博客
 - 2021/03/21 : 对新电脑上的博客重新配置遇到了好多问题
 - 2022/05/29 : 更改博客字体
+- 2024/11/15 : 更新工作流内容
 
 
 ## 代码部分
@@ -151,6 +149,25 @@ description: 今后准备认真的做好自己Blog的维护，于是记下一些
 
 <!-- # <h1 id="toc_1">关于博客构建</h1> -->
 # 关于博客构建
+
+博客构建过程中遇到的问题
+
+## 博客工作流
+开发分支:
+
+|分支名称|说明|
+|----|----|
+|SourceBranch|博客内容的源码分支。所有文章的修改都会提交到这个分支上|
+|master|博客发布用的分支，使用发布命令自定上传，更新会有延迟|
+
+操作流程：
+
+1. `git pull origin SourceBranch` 更新源码分支内容，如果本地环境是最新则可以跳过
+2. 添加或者修改 **_post** 下的博文源码，并保存
+3. `hexo d -g -m "comment"` 更新并发布最新的博客内容（推荐加上浅显易懂的注释）到**master**分支
+4. `git push origin SourceBranch` 将博文内容上传到云上保存
+
+
 ## 博文压缩
 我之前貌似有整过这个叫做`gulp`的东西。而且连`gulpfile.js`这个文件也存在。
 
@@ -194,8 +211,8 @@ code {
 
 寝るか
 
-## 转移电脑的博客遇见的大坑
-将自己的博客的内容转移到新的电脑遇见了不少的大坑，在这里稍作记录。
+## 博客转移（物理意义上）
+将自己的博客的内容转移到新的电脑遇见了不少的问题，在这里稍作记录。
 
 首先是如何使用双分支管理博客的源文件和生成的静态网页文件。**SourceBranch**用来管理博客的源文件，**master**则用来上传博客的静态文件。
 
@@ -301,6 +318,37 @@ codes:
 参考资料：
 - [Hexo Next 主题字体相关配置](https://leay.net/2020/02/14/hexo-next-font/)
 - [Unable to change font-size-base and/or font.global.size](https://github.com/theme-next/hexo-theme-next/issues/629)
+
+# TroubleShooting
+
+在转移到新环境进行发布（Deploy）时出现了问题：
+```
+$ hexo d -g -m "添加博客的工作流备忘内容。"
+INFO  Start processing
+INFO  Files loaded in 3.68 s
+INFO  0 files generated in 11 s
+INFO  Deploying: git
+INFO  Clearing .deploy_git folder...
+INFO  Copying files from public folder...
+INFO  Copying files from extend dirs...
+fatal: in unpopulated submodule '.deploy_git'
+FATAL Something's wrong. Maybe you can find the solution here: https://hexo.io/docs/troubleshooting.html
+Error: fatal: in unpopulated submodule '.deploy_git'
+
+    at ChildProcess.<anonymous> (C:\trunk\Blog\stonelzp.github.io\node_modules\hexo-util\lib\spawn.js:37:17)
+    at ChildProcess.emit (events.js:210:5)
+    at ChildProcess.cp.emit (C:\trunk\Blog\stonelzp.github.io\node_modules\cross-spawn\lib\enoent.js:40:29)
+    at maybeClose (internal/child_process.js:1021:16)
+    at Process.ChildProcess._handle.onexit (internal/child_process.js:283:5)
+```
+
+按照他给出的网站也确实找到了解决方案：
+```
+cd /usr/local/src/hexo/blog/        ->移动到博客文件夹下
+rm -rf .deploy_git/                 ->删除这个文件夹下的内容
+git config --global core.autocrlf false  -> 这个不是必须的
+hexo clean && hexo g && hexo d      -> 根据情况执行hexo clean就足够了
+```
 
 
 [def]: #toc_0

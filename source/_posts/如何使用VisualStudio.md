@@ -163,3 +163,10 @@ Tools -> Customize -> Commands -> Toobar -> 下拉找到Standard -> 找到Soluti
 
 ## Live Templates
 - [Predefined Live Templates for C++](https://www.jetbrains.com/help/rider/Reference__Templates_Explorer__Live_Templates_CPP.html)
+
+
+## Rider使用时的TroubleShooting
+
+### Alt+O 不能切换h/cpp文件
+`Alt+O`快捷键时VisualSudio的快捷键，在使用Rider时默认的快捷键布局可能不好用。
+这个时候在Rider中按下`Ctrl+Alt+S`打开Keymapping设置，将Keymapping设置为VisualStudio就好了。
