@@ -35,8 +35,8 @@
 <meta property="og:image" content="http://stonelzp.github.io/ue4-gameplay-ability-system/NetExecutionPolicy.png">
 <meta property="og:image" content="http://stonelzp.github.io/ue4-gameplay-ability-system/AbilityTags1.png">
 <meta property="og:image" content="http://stonelzp.github.io/ue4-gameplay-ability-system/AbilityTags2.png">
-<meta property="og:image" content="http://stonelzp.github.io/ue4-gameplay-ability-system/PassDataToAbility.PNG">
-<meta property="og:image" content="http://stonelzp.github.io/ue4-gameplay-ability-system/NetSecurityPolicy.PNG">
+<meta property="og:image" content="http://stonelzp.github.io/ue4-gameplay-ability-system/PassDataToAbility.png">
+<meta property="og:image" content="http://stonelzp.github.io/ue4-gameplay-ability-system/NetSecurityPolicy.png">
 <meta property="og:image" content="http://stonelzp.github.io/ue4-gameplay-ability-system/WaitDelay.png">
 <meta property="og:image" content="http://stonelzp.github.io/ue4-gameplay-ability-system/TaskWaitDelay.png">
 <meta property="og:updated_time" content="2024-11-12T11:51:46.987Z">
@@ -761,7 +761,7 @@
 <p>根据<code>GameplayAbility</code>的<code>InstancingPolicy</code>，<code>GameplayAbilitySpec</code>会为其生成相应的实例或者不生成实例(Non-Instanced GA)。。</p>
 <h4 id="向Ability中传递数据"><a href="#向Ability中传递数据" class="headerlink" title="向Ability中传递数据"></a>向Ability中传递数据</h4><p>Ability的使用流程一般为<code>Activate-&gt;Generate Data-&gt;Apply-&gt;End</code>，有的时候Ability的内部逻辑实现需要外部的数据，这个时候如何向Ability中传递数据就是一个问题。</p>
 <p>而除了上面我们提到过的使用Event方式激活Ability可以传递<strong>Payload</strong>之外，还有其他的方法。</p>
-<p><img src="PassDataToAbility.PNG" alt="PassingDataToAbilities"></p>
+<p><img src="PassDataToAbility.png" alt="PassingDataToAbilities"></p>
 <p>用的时候再理解我就不翻译了。</p>
 <h4 id="Ability-Cost-and-Cooldown"><a href="#Ability-Cost-and-Cooldown" class="headerlink" title="Ability Cost and Cooldown"></a>Ability Cost and Cooldown</h4><p><code>Instant GameplayEffect</code> (<code>Cost GE</code>)和<code>Duration GameplayEffect</code>(<code>Cooldown GE</code>)，是已经内置到GA中的两种GE。顾名思义。</p>
 <blockquote>
@@ -779,7 +779,7 @@
 </ol>
 <p>根据情况有的时候我们可以将这些RPCs打包至两个甚至一个RPCs中去。这就是GAS中的<code>Ability Batching</code>技术。</p>
 <p>在GASShooter项目中这个技术有用到。由于我并没有用到，即使是现在想要完全把文章内容理解应该也只是表面功夫。等到真正需要使用的时候再整理，或者有时间去验证的时候再进行整理。</p>
-<h4 id="Net-Security-Policy"><a href="#Net-Security-Policy" class="headerlink" title="Net Security Policy"></a>Net Security Policy</h4><p>GA的的这个选项，决定了一个Ability可以在哪个Network上执行，它可以限制一些CGA在Client上执行。<br><img src="NetSecurityPolicy.PNG" alt="NetSecurityPolicy"></p>
+<h4 id="Net-Security-Policy"><a href="#Net-Security-Policy" class="headerlink" title="Net Security Policy"></a>Net Security Policy</h4><p>GA的的这个选项，决定了一个Ability可以在哪个Network上执行，它可以限制一些CGA在Client上执行。<br><img src="NetSecurityPolicy.png" alt="NetSecurityPolicy"></p>
 <h3 id="Ability-Task"><a href="#Ability-Task" class="headerlink" title="Ability Task"></a>Ability Task</h3><h4 id="Ability-Task定义"><a href="#Ability-Task定义" class="headerlink" title="Ability Task定义"></a>Ability Task定义</h4><h3 id="Gameplay-Cues"><a href="#Gameplay-Cues" class="headerlink" title="Gameplay Cues"></a>Gameplay Cues</h3><h4 id="Gameplay-Cues定义"><a href="#Gameplay-Cues定义" class="headerlink" title="Gameplay Cues定义"></a>Gameplay Cues定义</h4><h3 id="AbilitySystemGlobals"><a href="#AbilitySystemGlobals" class="headerlink" title="AbilitySystemGlobals"></a>AbilitySystemGlobals</h3><p><code>AbilitySystemGlobals</code>类保持着GAS的所有的全局信息。大多数的变量的值可以直接在<code>DefaultGame.ini</code>中进行修改。一般情况下不需要用到这个类，但是需要意识到它的存在。当需要对<code>GameplayCueManager</code>或者<code>GameplayEffectContext</code>之类的类进行继承自定义的时候，就需要这个类来做一些设定了(具体什么设定我还不清楚)。</p>
 <blockquote>
 <p>To subclass AbilitySystemGlobals, set the class name in the DefaultGame.ini:</p>
@@ -1024,7 +1024,7 @@
       </div>
       <div class="site-state-item site-state-tags">
             <a href="/tags/">
-        <span class="site-state-item-count">58</span>
+        <span class="site-state-item-count">55</span>
         <span class="site-state-item-name">标签</span></a>
       </div>
   </nav>
@@ -1056,7 +1056,7 @@
 <div class="copyright">
   
   &copy; 
-  <span itemprop="copyrightYear">2024</span>
+  <span itemprop="copyrightYear">2026</span>
   <span class="with-love">
     <i class="fa fa-heart"></i>
   </span>

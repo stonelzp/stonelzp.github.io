@@ -59,7 +59,7 @@
 <meta property="og:image" content="http://stonelzp.github.io/unirx-learning-note/OverheadOfTask.png">
 <meta property="og:image" content="http://stonelzp.github.io/unirx-learning-note/OverheadOfUniTask.png">
 <meta property="og:image" content="http://stonelzp.github.io/unirx-learning-note/GameloopBasedAsyncAwait.png">
-<meta property="og:image" content="http://stonelzp.github.io/unirx-learning-note/UniTaskVsCoroutine1.png">
+<meta property="og:image" content="http://stonelzp.github.io/unirx-learning-note/UniTaskVSCoroutine1.png">
 <meta property="og:image" content="http://stonelzp.github.io/unirx-learning-note/UniTaskVsCoroutine2.png">
 <meta property="og:image" content="http://stonelzp.github.io/unirx-learning-note/UniTaskTracker.png">
 <meta property="og:image" content="http://stonelzp.github.io/unirx-learning-note/UniTaskConclusion.png">
@@ -487,7 +487,7 @@
 <p>async/await(Task)有能把多线程的功能统合到单线程的功能(SynchronizationContext),但是在Unity的情况下，多线程是基本上不会用到甚至是不推荐用的情况下，就会算是额外的开销。<br><img src="UnityWithSynchronizationContext.png" alt="Unity With SynchronizationContext"></p>
 <p>关于Task中的一些调用知识，算是轻微的拓展。通过观察两者的调用情况可以发现，UniTask中舍弃了ExecutionContext和SynchronziationContext两种Capture。<br><img src="OverheadOfTask.png" alt="Overhead of Task"><br><img src="OverheadOfUniTask.png" alt="Overhead of UniTask"></p>
 <p>async/await是基于Gameloop的。需要使用Unity中的Coroutine的时候，UniTask中也提供了一些替换Task中的操作的功能，由于没有多余的Allocation，效率会好一些。<br><img src="GameloopBasedAsyncAwait.png" alt="基于Gameloop"></p>
-<p>对比使用Unity中的Coroutine，UniTask减少了很多Allocation。<br><img src="UniTaskVsCoroutine1.png" alt="Vs Coroutine"><br><img src="UniTaskVsCoroutine2.png" alt="Vs Coroutine"></p>
+<p>对比使用Unity中的Coroutine，UniTask减少了很多Allocation。<br><img src="UniTaskVSCoroutine1.png" alt="Vs Coroutine"><br><img src="UniTaskVsCoroutine2.png" alt="Vs Coroutine"></p>
 <p>UniTask Tracker可以用来观察UniTask的状态。使用不当会发生Leak（类似于内存泄漏？），根据情况多多使用是好的。<br><img src="UniTaskTracker.png" alt="UniTask Tracker"></p>
 <p>最后是作者的总结：</p>
 <ul>
@@ -701,7 +701,7 @@
       </div>
       <div class="site-state-item site-state-tags">
             <a href="/tags/">
-        <span class="site-state-item-count">58</span>
+        <span class="site-state-item-count">55</span>
         <span class="site-state-item-name">标签</span></a>
       </div>
   </nav>
@@ -733,7 +733,7 @@
 <div class="copyright">
   
   &copy; 
-  <span itemprop="copyrightYear">2024</span>
+  <span itemprop="copyrightYear">2026</span>
   <span class="with-love">
     <i class="fa fa-heart"></i>
   </span>

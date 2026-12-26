@@ -358,7 +358,7 @@
 <ul>
 <li><a href="https://answers.unrealengine.com/questions/181782/c-is-there-a-way-to-get-input-from-actor-that-isn.html" target="_blank" rel="noopener">C++Is there a way to get input from actor that isn a pawn/character ?</a></li>
 <li><a href="https://answers.unrealengine.com/questions/166084/check-keyboard-events-in-code.html" target="_blank" rel="noopener">Check Keyboard Event in code</a></li>
-<li><a href="sirokuma.cc/?p=567">UE4-学习笔记之二</a><ul>
+<li><a href="https://sirokuma.cc/?p=567" target="_blank" rel="noopener">UE4-学习笔记之二</a><ul>
 <li>这篇文章感觉好厉害</li>
 </ul>
 </li>
@@ -3044,17 +3044,17 @@ table th:nth-of-type(4) {
 </ul>
 <p>我自己又稍微看过一点源码，所以我了解到在打开map的时候<code>UWorld</code>会更新一个WorldContent还是什么的结构体，这个结构体是由GameInstance保存的貌似，然后还有一个LastURL的属性，记录上次打开map的命令，我用这个来判断是否是ListenServer模式了，不知道对不对。</p>
 <p>上面我有空要准确的更新一下，找一找源码。</p>
-<h4 id="以ListenServer打开Level的流程图"><a href="#以ListenServer打开Level的流程图" class="headerlink" title="以ListenServer打开Level的流程图"></a>以ListenServer打开Level的流程图</h4><p><img src="ServerWithlisten.PNG" alt="Server"></p>
+<h4 id="以ListenServer打开Level的流程图"><a href="#以ListenServer打开Level的流程图" class="headerlink" title="以ListenServer打开Level的流程图"></a>以ListenServer打开Level的流程图</h4><p><img src="ServerWithlisten.png" alt="Server"></p>
 <h3 id="ServerTravel"><a href="#ServerTravel" class="headerlink" title="ServerTravel"></a>ServerTravel</h3><p>然后Server端只要在想要进行map的的跳转是调用<code>ServerTravel</code>函数，与之相连的Client也会一起跳转。<br><figure class="highlight c++"><table><tr><td class="code"><pre><span class="line"><span class="comment">/** Start ServerTravel */</span></span><br><span class="line">GetWorld()-&gt;ServerTravel(<span class="string">"LevelName"</span>, <span class="literal">false</span>);</span><br></pre></td></tr></table></figure></p>
-<h4 id="Server端开始Traveling的流程"><a href="#Server端开始Traveling的流程" class="headerlink" title="Server端开始Traveling的流程"></a>Server端开始Traveling的流程</h4><p><img src="server1.PNG" alt="Server"></p>
-<p>Client的流程：<br><img src="client3.PNG" alt="Client"></p>
+<h4 id="Server端开始Traveling的流程"><a href="#Server端开始Traveling的流程" class="headerlink" title="Server端开始Traveling的流程"></a>Server端开始Traveling的流程</h4><p><img src="server1.png" alt="Server"></p>
+<p>Client的流程：<br><img src="client3.png" alt="Client"></p>
 <p>也就是说，根据上面的图得到的结论就是，每一次<code>ServerTravel</code>被调用跳转到下一个Map的时候，Client端向Server端的Login处理都要再执行一次。</p>
 <p><code>ServerTravel</code>这其实也就是UE4已经包装好的RPCs，而且在Server调用，Client接收到通知准备跳转之前还有一个Callback，我使用这个回调来实现Client端的加载界面表示。</p>
 <p>关于这个函数回调和这个RPCs的详细内容之后补上。</p>
 <h3 id="ClientTravel"><a href="#ClientTravel" class="headerlink" title="ClientTravel"></a>ClientTravel</h3><p>关于Client的Traveling内容目前我还不是非常的清楚，等到真正需要用到的时候再仔细验证整理吧。</p>
 <p>应该是重连的部分会用到。</p>
-<p><img src="ClientTraveling.PNG" alt="ClientTravel"></p>
-<h4 id="Cllient的Traveling流程图"><a href="#Cllient的Traveling流程图" class="headerlink" title="Cllient的Traveling流程图"></a>Cllient的Traveling流程图</h4><p><img src="client1.PNG" alt="client"><br><img src="client2.PNG" alt="client"></p>
+<p><img src="ClientTraveling.png" alt="ClientTravel"></p>
+<h4 id="Cllient的Traveling流程图"><a href="#Cllient的Traveling流程图" class="headerlink" title="Cllient的Traveling流程图"></a>Cllient的Traveling流程图</h4><p><img src="client1.png" alt="client"><br><img src="client2.png" alt="client"></p>
 <h5 id="UPendingNetGame"><a href="#UPendingNetGame" class="headerlink" title="UPendingNetGame"></a>UPendingNetGame</h5><ul>
 <li>Control Channel で Server に Hello メッセージして待っている間、 UPendingNetGame オブジェクトが Server からの返答待ち及び、 Server が Closed になっていないかどうかの監視を行う</li>
 </ul>
@@ -3063,7 +3063,7 @@ table th:nth-of-type(4) {
 <li>UConnection 生成時に一つ生成される</li>
 </ul>
 <p>这个Slide的后面还有<strong>Network Version</strong>, <strong>PreLogin</strong>之类的看似很重要的内容，因为暂时还没有急切的需要用到，就先占个位，到时候再遇到再理解整理吧。</p>
-<h3 id="总结"><a href="#总结" class="headerlink" title="总结"></a>总结</h3><p><img src="Server-Client-Traveling.PNG" alt="总结内容"></p>
+<h3 id="总结"><a href="#总结" class="headerlink" title="总结"></a>总结</h3><p><img src="Server-Client-Traveling.png" alt="总结内容"></p>
 <h3 id="SeamlessTravel解决每次map跳转Client都要再Login的问题"><a href="#SeamlessTravel解决每次map跳转Client都要再Login的问题" class="headerlink" title="SeamlessTravel解决每次map跳转Client都要再Login的问题"></a>SeamlessTravel解决每次map跳转Client都要再Login的问题</h3><p>利用<strong>SeamlessTravel</strong>的特性，经由一个<strong>TransitionMap</strong>再跳转到目标Map，则可以保持Client的连接进行跳转，还可以保持一些对象一起跳转到下一个Map中。</p>
 <p>使用方法等到真正用到的时候再整理吧。这里有许多需要注意的地方，参照原文。</p>
 ]]></content>
@@ -3576,7 +3576,7 @@ table th:nth-of-type(4) {
 <p>根据<code>GameplayAbility</code>的<code>InstancingPolicy</code>，<code>GameplayAbilitySpec</code>会为其生成相应的实例或者不生成实例(Non-Instanced GA)。。</p>
 <h4 id="向Ability中传递数据"><a href="#向Ability中传递数据" class="headerlink" title="向Ability中传递数据"></a>向Ability中传递数据</h4><p>Ability的使用流程一般为<code>Activate-&gt;Generate Data-&gt;Apply-&gt;End</code>，有的时候Ability的内部逻辑实现需要外部的数据，这个时候如何向Ability中传递数据就是一个问题。</p>
 <p>而除了上面我们提到过的使用Event方式激活Ability可以传递<strong>Payload</strong>之外，还有其他的方法。</p>
-<p><img src="PassDataToAbility.PNG" alt="PassingDataToAbilities"></p>
+<p><img src="PassDataToAbility.png" alt="PassingDataToAbilities"></p>
 <p>用的时候再理解我就不翻译了。</p>
 <h4 id="Ability-Cost-and-Cooldown"><a href="#Ability-Cost-and-Cooldown" class="headerlink" title="Ability Cost and Cooldown"></a>Ability Cost and Cooldown</h4><p><code>Instant GameplayEffect</code> (<code>Cost GE</code>)和<code>Duration GameplayEffect</code>(<code>Cooldown GE</code>)，是已经内置到GA中的两种GE。顾名思义。</p>
 <blockquote>
@@ -3594,7 +3594,7 @@ table th:nth-of-type(4) {
 </ol>
 <p>根据情况有的时候我们可以将这些RPCs打包至两个甚至一个RPCs中去。这就是GAS中的<code>Ability Batching</code>技术。</p>
 <p>在GASShooter项目中这个技术有用到。由于我并没有用到，即使是现在想要完全把文章内容理解应该也只是表面功夫。等到真正需要使用的时候再整理，或者有时间去验证的时候再进行整理。</p>
-<h4 id="Net-Security-Policy"><a href="#Net-Security-Policy" class="headerlink" title="Net Security Policy"></a>Net Security Policy</h4><p>GA的的这个选项，决定了一个Ability可以在哪个Network上执行，它可以限制一些CGA在Client上执行。<br><img src="NetSecurityPolicy.PNG" alt="NetSecurityPolicy"></p>
+<h4 id="Net-Security-Policy"><a href="#Net-Security-Policy" class="headerlink" title="Net Security Policy"></a>Net Security Policy</h4><p>GA的的这个选项，决定了一个Ability可以在哪个Network上执行，它可以限制一些CGA在Client上执行。<br><img src="NetSecurityPolicy.png" alt="NetSecurityPolicy"></p>
 <h3 id="Ability-Task"><a href="#Ability-Task" class="headerlink" title="Ability Task"></a>Ability Task</h3><h4 id="Ability-Task定义"><a href="#Ability-Task定义" class="headerlink" title="Ability Task定义"></a>Ability Task定义</h4><h3 id="Gameplay-Cues"><a href="#Gameplay-Cues" class="headerlink" title="Gameplay Cues"></a>Gameplay Cues</h3><h4 id="Gameplay-Cues定义"><a href="#Gameplay-Cues定义" class="headerlink" title="Gameplay Cues定义"></a>Gameplay Cues定义</h4><h3 id="AbilitySystemGlobals"><a href="#AbilitySystemGlobals" class="headerlink" title="AbilitySystemGlobals"></a>AbilitySystemGlobals</h3><p><code>AbilitySystemGlobals</code>类保持着GAS的所有的全局信息。大多数的变量的值可以直接在<code>DefaultGame.ini</code>中进行修改。一般情况下不需要用到这个类，但是需要意识到它的存在。当需要对<code>GameplayCueManager</code>或者<code>GameplayEffectContext</code>之类的类进行继承自定义的时候，就需要这个类来做一些设定了(具体什么设定我还不清楚)。</p>
 <blockquote>
 <p>To subclass AbilitySystemGlobals, set the class name in the DefaultGame.ini:</p>
@@ -3934,7 +3934,7 @@ table th:nth-of-type(4) {
       </categories>
       <tags>
         <tag>笔记</tag>
-        <tag>rendering</tag>
+        <tag>Rendering</tag>
       </tags>
   </entry>
   <entry>
@@ -4165,7 +4165,7 @@ table th:nth-of-type(4) {
         <category>Unity</category>
       </categories>
       <tags>
-        <tag>unity</tag>
+        <tag>Unity</tag>
       </tags>
   </entry>
   <entry>
@@ -4394,7 +4394,7 @@ table th:nth-of-type(4) {
         <category>Unity</category>
       </categories>
       <tags>
-        <tag>plugins</tag>
+        <tag>Plugins</tag>
       </tags>
   </entry>
   <entry>
@@ -4776,7 +4776,7 @@ table th:nth-of-type(4) {
         <category>Unity</category>
       </categories>
       <tags>
-        <tag>rendering</tag>
+        <tag>Rendering</tag>
       </tags>
   </entry>
   <entry>
@@ -5426,7 +5426,7 @@ table th:nth-of-type(4) {
 <p>async/await(Task)有能把多线程的功能统合到单线程的功能(SynchronizationContext),但是在Unity的情况下，多线程是基本上不会用到甚至是不推荐用的情况下，就会算是额外的开销。<br><img src="UnityWithSynchronizationContext.png" alt="Unity With SynchronizationContext"></p>
 <p>关于Task中的一些调用知识，算是轻微的拓展。通过观察两者的调用情况可以发现，UniTask中舍弃了ExecutionContext和SynchronziationContext两种Capture。<br><img src="OverheadOfTask.png" alt="Overhead of Task"><br><img src="OverheadOfUniTask.png" alt="Overhead of UniTask"></p>
 <p>async/await是基于Gameloop的。需要使用Unity中的Coroutine的时候，UniTask中也提供了一些替换Task中的操作的功能，由于没有多余的Allocation，效率会好一些。<br><img src="GameloopBasedAsyncAwait.png" alt="基于Gameloop"></p>
-<p>对比使用Unity中的Coroutine，UniTask减少了很多Allocation。<br><img src="UniTaskVsCoroutine1.png" alt="Vs Coroutine"><br><img src="UniTaskVsCoroutine2.png" alt="Vs Coroutine"></p>
+<p>对比使用Unity中的Coroutine，UniTask减少了很多Allocation。<br><img src="UniTaskVSCoroutine1.png" alt="Vs Coroutine"><br><img src="UniTaskVsCoroutine2.png" alt="Vs Coroutine"></p>
 <p>UniTask Tracker可以用来观察UniTask的状态。使用不当会发生Leak（类似于内存泄漏？），根据情况多多使用是好的。<br><img src="UniTaskTracker.png" alt="UniTask Tracker"></p>
 <p>最后是作者的总结：</p>
 <ul>
@@ -5664,6 +5664,7 @@ table th:nth-of-type(4) {
 <h1 id="JetBrains-Rider-2022"><a href="#JetBrains-Rider-2022" class="headerlink" title="JetBrains Rider 2022"></a>JetBrains Rider 2022</h1><h2 id="Live-Templates"><a href="#Live-Templates" class="headerlink" title="Live Templates"></a>Live Templates</h2><ul>
 <li><a href="https://www.jetbrains.com/help/rider/Reference__Templates_Explorer__Live_Templates_CPP.html" target="_blank" rel="noopener">Predefined Live Templates for C++</a></li>
 </ul>
+<h2 id="Rider使用时的TroubleShooting"><a href="#Rider使用时的TroubleShooting" class="headerlink" title="Rider使用时的TroubleShooting"></a>Rider使用时的TroubleShooting</h2><h3 id="Alt-O-不能切换h-cpp文件"><a href="#Alt-O-不能切换h-cpp文件" class="headerlink" title="Alt+O 不能切换h/cpp文件"></a>Alt+O 不能切换h/cpp文件</h3><p><code>Alt+O</code>快捷键时VisualSudio的快捷键，在使用Rider时默认的快捷键布局可能不好用。<br>这个时候在Rider中按下<code>Ctrl+Alt+S</code>打开Keymapping设置，将Keymapping设置为VisualStudio就好了。</p>
 ]]></content>
       <categories>
         <category>工具</category>
@@ -5807,7 +5808,7 @@ table th:nth-of-type(4) {
       <tags>
         <tag>C#</tag>
         <tag>笔记</tag>
-        <tag>plugins</tag>
+        <tag>Plugins</tag>
         <tag>Unity2019.1.3</tag>
       </tags>
   </entry>
@@ -6067,6 +6068,8 @@ table th:nth-of-type(4) {
 <li><a href="https://leay.net/2020/02/14/hexo-next-font/" target="_blank" rel="noopener">Hexo Next 主题字体相关配置</a></li>
 <li><a href="https://github.com/theme-next/hexo-theme-next/issues/629" target="_blank" rel="noopener">Unable to change font-size-base and/or font.global.size</a></li>
 </ul>
+<h1 id="TroubleShooting"><a href="#TroubleShooting" class="headerlink" title="TroubleShooting"></a>TroubleShooting</h1><p>在转移到新环境进行发布（Deploy）时出现了问题：<br><figure class="highlight plain"><table><tr><td class="code"><pre><span class="line">$ hexo d -g -m &quot;添加博客的工作流备忘内容。&quot;</span><br><span class="line">INFO  Start processing</span><br><span class="line">INFO  Files loaded in 3.68 s</span><br><span class="line">INFO  0 files generated in 11 s</span><br><span class="line">INFO  Deploying: git</span><br><span class="line">INFO  Clearing .deploy_git folder...</span><br><span class="line">INFO  Copying files from public folder...</span><br><span class="line">INFO  Copying files from extend dirs...</span><br><span class="line">fatal: in unpopulated submodule &apos;.deploy_git&apos;</span><br><span class="line">FATAL Something&apos;s wrong. Maybe you can find the solution here: https://hexo.io/docs/troubleshooting.html</span><br><span class="line">Error: fatal: in unpopulated submodule &apos;.deploy_git&apos;</span><br><span class="line"></span><br><span class="line">    at ChildProcess.&lt;anonymous&gt; (C:\trunk\Blog\stonelzp.github.io\node_modules\hexo-util\lib\spawn.js:37:17)</span><br><span class="line">    at ChildProcess.emit (events.js:210:5)</span><br><span class="line">    at ChildProcess.cp.emit (C:\trunk\Blog\stonelzp.github.io\node_modules\cross-spawn\lib\enoent.js:40:29)</span><br><span class="line">    at maybeClose (internal/child_process.js:1021:16)</span><br><span class="line">    at Process.ChildProcess._handle.onexit (internal/child_process.js:283:5)</span><br></pre></td></tr></table></figure></p>
+<p>按照他给出的网站也确实找到了解决方案：<br><figure class="highlight plain"><table><tr><td class="code"><pre><span class="line">cd /usr/local/src/hexo/blog/        -&gt;移动到博客文件夹下</span><br><span class="line">rm -rf .deploy_git/                 -&gt;删除这个文件夹下的内容</span><br><span class="line">git config --global core.autocrlf false  -&gt; 这个不是必须的</span><br><span class="line">hexo clean &amp;&amp; hexo g &amp;&amp; hexo d      -&gt; 根据情况执行hexo clean就足够了</span><br></pre></td></tr></table></figure></p>
 ]]></content>
       <categories>
         <category>备忘</category>
@@ -7462,7 +7465,7 @@ table th:nth-of-type(4) {
 </ul>
 <h1 id="GPU-Performance-for-Game-Artists"><a href="#GPU-Performance-for-Game-Artists" class="headerlink" title="GPU Performance for Game Artists"></a>GPU Performance for Game Artists</h1><p>这是上面的视频里大力推荐的一篇文章。有时间我也得看一下，去理解一下整理一下。</p>
 <ul>
-<li><a href="www.fragmentbuffer.com/gpu-performance-for-game-artists/">GPU Performance for Game Artists</a></li>
+<li><a href="https://www.fragmentbuffer.com/gpu-performance-for-game-artists/" target="_blank" rel="noopener">GPU Performance for Game Artists</a></li>
 </ul>
 <h1 id="Tech-Art-Aid-videos-on-Youtube"><a href="#Tech-Art-Aid-videos-on-Youtube" class="headerlink" title="Tech Art Aid videos on Youtube"></a>Tech Art Aid videos on Youtube</h1><p>这个在油管上的视频我一直在看了，在这儿记录一下网址：</p>
 <ul>
@@ -8572,7 +8575,7 @@ table th:nth-of-type(4) {
     <content><![CDATA[<p>关于<strong>Cast To</strong>节点在Blueprint中能够做什么的问题。下面是官方文档中的说明。</p>
 <a id="more"></a>
 <ul>
-<li><a href="api.unrealengine.com/INT/Engine/Blueprints/UserGuide/CastNodes/index.html">Casting in Blueprint</a></li>
+<li><a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/blueprint-communications-in-unreal-engine#blueprint-casting" target="_blank" rel="noopener">Casting in Blueprint</a></li>
 </ul>
 <p>其中的一句话：</p>
 <blockquote>
@@ -9843,7 +9846,7 @@ table th:nth-of-type(4) {
 <li><p>需要包含的其他头文件</p>
 <figure class="highlight c++"><table><tr><td class="code"><pre><span class="line"><span class="meta">#<span class="meta-keyword">include</span> <span class="meta-string">"Engine.h"</span></span></span><br><span class="line"><span class="meta">#<span class="meta-keyword">include</span> <span class="meta-string">"MyAppUtilities.h"</span></span></span><br><span class="line">...</span><br></pre></td></tr></table></figure>
 </li>
-<li><p>定义需要使用的宏 预处理（<a href="www.runoob.com/cplusplus/cpp-preprocessor.html">C++的预处理器需要了解一下</a>）</p>
+<li><p>定义需要使用的宏 预处理（<a href="https://www.runoob.com/cplusplus/cpp-preprocessor.html" target="_blank" rel="noopener">C++的预处理器需要了解一下</a>）</p>
 <figure class="highlight c++"><table><tr><td class="code"><pre><span class="line"><span class="comment">//一般常量居多？</span></span><br><span class="line"><span class="meta">#<span class="meta-keyword">define</span> PI 3.1415926</span></span><br><span class="line">...</span><br></pre></td></tr></table></figure>
 </li>
 <li><p>定义类，类中包含该有的成员，</p>
@@ -9977,7 +9980,7 @@ table th:nth-of-type(4) {
 <p>使用哪一种方式见仁见智，有好处有坏处。根据情况使用。</p>
 <ul>
 <li><a href="https://www.cnblogs.com/hokyhu/archive/2009/03/30/1425604.html" target="_blank" rel="noopener">附上别人的博客链接: #pragma once与#ifndef解析</a></li>
-<li><a href="flast.hateblo.jp/entry/2015/12/05/000000">时间线比较新的分析: インクルードガードとpragma once</a></li>
+<li><a href="https://flast.hateblo.jp/entry/2015/12/05/000000" target="_blank" rel="noopener">时间线比较新的分析: インクルードガードとpragma once</a></li>
 <li><a href="https://stackoverflow.com/questions/1143936/pragma-once-vs-include-guards" target="_blank" rel="noopener">stackoverflow上关于上述两种方式的争论: #pragma once vs include guards?</a></li>
 </ul>
 <h3 id="C-中的类与结构体"><a href="#C-中的类与结构体" class="headerlink" title="C++中的类与结构体"></a>C++中的类与结构体</h3><p>参考链接：</p>
@@ -10150,7 +10153,7 @@ table th:nth-of-type(4) {
   </entry>
   <entry>
     <title>C#中的单例模式-SingletonPattern</title>
-    <url>/C#%E4%B8%AD%E7%9A%84%E5%8D%95%E4%BE%8B%E6%A8%A1%E5%BC%8F-SingletonPattern/</url>
+    <url>/C%23%E4%B8%AD%E7%9A%84%E5%8D%95%E4%BE%8B%E6%A8%A1%E5%BC%8F-SingletonPattern/</url>
     <content><![CDATA[<p>这次来整理一下C的单例模式，参考的文章是<a href="http://csharpindepth.com/Articles/General/Singleton.ASPx" target="_blank" rel="noopener">Implementing the Singleton Pattern in C#</a>。</p>
 <p>曾经在做一个数据库管理类中经常多次使用了一个数据库管理的实例类对象，每次在新的不相关的类中需要使用数据库操作的时候都重新实例化一个数据库管理类对象，久而久之就觉得有些麻烦。便决定使用单例模式来管理，同时深究一下单例模式与C#中的使用。</p>
 <a id="more"></a>
@@ -10203,7 +10206,7 @@ table th:nth-of-type(4) {
 <h2 id="noreturn-in-Swift"><a href="#noreturn-in-Swift" class="headerlink" title="noreturn in Swift"></a>noreturn in Swift</h2><p><code>noreturn</code>是一种属性，被这个属性修饰的函数表示没有任何返回值，函数可以被重写，但是重写之后也必须没有返回值。</p>
 <p>具有代表性的函数有：<code>exit(),abort()</code>等等。</p>
 <p>这里有一篇介绍Swift的Attributes的文章<a href="https://qiita.com/hayatan/items/fb875b24084e19cf484b" target="_blank" rel="noopener">Swift - Attributes(@attribute) について 【編集中】</a>介绍了Swift中的修饰属性。</p>
-<h2 id="noreturn-in-C"><a href="#noreturn-in-C" class="headerlink" title="noreturn in C++"></a>noreturn in C++</h2><p>相比之下我更在意<code>noreturn</code>在<code>C++</code>中的作用。试着查了一下<a href="/questions/10538291/what-is-the-point-of-no">What is the point of noreturn?</a></p>
+<h2 id="noreturn-in-C"><a href="#noreturn-in-C" class="headerlink" title="noreturn in C++"></a>noreturn in C++</h2><p>相比之下我更在意<code>noreturn</code>在<code>C++</code>中的作用。试着查了一下<a href="https://stackoverflow.com/questions/10538291/what-is-the-point-of-noreturn" target="_blank" rel="noopener">What is the point of noreturn?</a></p>
 <p>字面意思看起来是:不返回函数的结果，没有返回值。但实际上跟<code>void funtion</code>还是有很大的区别。</p>
 <ul>
 <li><code>void function</code>运行会返回调用函数，只不过没有返回值。</li>

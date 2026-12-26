@@ -37,13 +37,13 @@
 <meta property="og:image" content="http://stonelzp.github.io/ue4-multiplay-framework/MultiPlay-Server.png">
 <meta property="og:image" content="http://stonelzp.github.io/ue4-multiplay-framework/MultiPlay-Client1.png">
 <meta property="og:image" content="http://stonelzp.github.io/ue4-multiplay-framework/MultiPlay-Client2.png">
-<meta property="og:image" content="http://stonelzp.github.io/ue4-multiplay-framework/ServerWithlisten.PNG">
-<meta property="og:image" content="http://stonelzp.github.io/ue4-multiplay-framework/server1.PNG">
-<meta property="og:image" content="http://stonelzp.github.io/ue4-multiplay-framework/client3.PNG">
-<meta property="og:image" content="http://stonelzp.github.io/ue4-multiplay-framework/ClientTraveling.PNG">
-<meta property="og:image" content="http://stonelzp.github.io/ue4-multiplay-framework/client1.PNG">
-<meta property="og:image" content="http://stonelzp.github.io/ue4-multiplay-framework/client2.PNG">
-<meta property="og:image" content="http://stonelzp.github.io/ue4-multiplay-framework/Server-Client-Traveling.PNG">
+<meta property="og:image" content="http://stonelzp.github.io/ue4-multiplay-framework/ServerWithlisten.png">
+<meta property="og:image" content="http://stonelzp.github.io/ue4-multiplay-framework/server1.png">
+<meta property="og:image" content="http://stonelzp.github.io/ue4-multiplay-framework/client3.png">
+<meta property="og:image" content="http://stonelzp.github.io/ue4-multiplay-framework/ClientTraveling.png">
+<meta property="og:image" content="http://stonelzp.github.io/ue4-multiplay-framework/client1.png">
+<meta property="og:image" content="http://stonelzp.github.io/ue4-multiplay-framework/client2.png">
+<meta property="og:image" content="http://stonelzp.github.io/ue4-multiplay-framework/Server-Client-Traveling.png">
 <meta property="og:updated_time" content="2024-11-12T11:51:47.008Z">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="UE4-多人游戏框架理解">
@@ -1001,17 +1001,17 @@ table th:nth-of-type(4) {
 </ul>
 <p>我自己又稍微看过一点源码，所以我了解到在打开map的时候<code>UWorld</code>会更新一个WorldContent还是什么的结构体，这个结构体是由GameInstance保存的貌似，然后还有一个LastURL的属性，记录上次打开map的命令，我用这个来判断是否是ListenServer模式了，不知道对不对。</p>
 <p>上面我有空要准确的更新一下，找一找源码。</p>
-<h4 id="以ListenServer打开Level的流程图"><a href="#以ListenServer打开Level的流程图" class="headerlink" title="以ListenServer打开Level的流程图"></a>以ListenServer打开Level的流程图</h4><p><img src="ServerWithlisten.PNG" alt="Server"></p>
+<h4 id="以ListenServer打开Level的流程图"><a href="#以ListenServer打开Level的流程图" class="headerlink" title="以ListenServer打开Level的流程图"></a>以ListenServer打开Level的流程图</h4><p><img src="ServerWithlisten.png" alt="Server"></p>
 <h3 id="ServerTravel"><a href="#ServerTravel" class="headerlink" title="ServerTravel"></a>ServerTravel</h3><p>然后Server端只要在想要进行map的的跳转是调用<code>ServerTravel</code>函数，与之相连的Client也会一起跳转。<br><figure class="highlight c++"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">/** Start ServerTravel */</span></span><br><span class="line">GetWorld()-&gt;ServerTravel(<span class="string">"LevelName"</span>, <span class="literal">false</span>);</span><br></pre></td></tr></table></figure></p>
-<h4 id="Server端开始Traveling的流程"><a href="#Server端开始Traveling的流程" class="headerlink" title="Server端开始Traveling的流程"></a>Server端开始Traveling的流程</h4><p><img src="server1.PNG" alt="Server"></p>
-<p>Client的流程：<br><img src="client3.PNG" alt="Client"></p>
+<h4 id="Server端开始Traveling的流程"><a href="#Server端开始Traveling的流程" class="headerlink" title="Server端开始Traveling的流程"></a>Server端开始Traveling的流程</h4><p><img src="server1.png" alt="Server"></p>
+<p>Client的流程：<br><img src="client3.png" alt="Client"></p>
 <p>也就是说，根据上面的图得到的结论就是，每一次<code>ServerTravel</code>被调用跳转到下一个Map的时候，Client端向Server端的Login处理都要再执行一次。</p>
 <p><code>ServerTravel</code>这其实也就是UE4已经包装好的RPCs，而且在Server调用，Client接收到通知准备跳转之前还有一个Callback，我使用这个回调来实现Client端的加载界面表示。</p>
 <p>关于这个函数回调和这个RPCs的详细内容之后补上。</p>
 <h3 id="ClientTravel"><a href="#ClientTravel" class="headerlink" title="ClientTravel"></a>ClientTravel</h3><p>关于Client的Traveling内容目前我还不是非常的清楚，等到真正需要用到的时候再仔细验证整理吧。</p>
 <p>应该是重连的部分会用到。</p>
-<p><img src="ClientTraveling.PNG" alt="ClientTravel"></p>
-<h4 id="Cllient的Traveling流程图"><a href="#Cllient的Traveling流程图" class="headerlink" title="Cllient的Traveling流程图"></a>Cllient的Traveling流程图</h4><p><img src="client1.PNG" alt="client"><br><img src="client2.PNG" alt="client"></p>
+<p><img src="ClientTraveling.png" alt="ClientTravel"></p>
+<h4 id="Cllient的Traveling流程图"><a href="#Cllient的Traveling流程图" class="headerlink" title="Cllient的Traveling流程图"></a>Cllient的Traveling流程图</h4><p><img src="client1.png" alt="client"><br><img src="client2.png" alt="client"></p>
 <h5 id="UPendingNetGame"><a href="#UPendingNetGame" class="headerlink" title="UPendingNetGame"></a>UPendingNetGame</h5><ul>
 <li>Control Channel で Server に Hello メッセージして待っている間、 UPendingNetGame オブジェクトが Server からの返答待ち及び、 Server が Closed になっていないかどうかの監視を行う</li>
 </ul>
@@ -1020,7 +1020,7 @@ table th:nth-of-type(4) {
 <li>UConnection 生成時に一つ生成される</li>
 </ul>
 <p>这个Slide的后面还有<strong>Network Version</strong>, <strong>PreLogin</strong>之类的看似很重要的内容，因为暂时还没有急切的需要用到，就先占个位，到时候再遇到再理解整理吧。</p>
-<h3 id="总结"><a href="#总结" class="headerlink" title="总结"></a>总结</h3><p><img src="Server-Client-Traveling.PNG" alt="总结内容"></p>
+<h3 id="总结"><a href="#总结" class="headerlink" title="总结"></a>总结</h3><p><img src="Server-Client-Traveling.png" alt="总结内容"></p>
 <h3 id="SeamlessTravel解决每次map跳转Client都要再Login的问题"><a href="#SeamlessTravel解决每次map跳转Client都要再Login的问题" class="headerlink" title="SeamlessTravel解决每次map跳转Client都要再Login的问题"></a>SeamlessTravel解决每次map跳转Client都要再Login的问题</h3><p>利用<strong>SeamlessTravel</strong>的特性，经由一个<strong>TransitionMap</strong>再跳转到目标Map，则可以保持Client的连接进行跳转，还可以保持一些对象一起跳转到下一个Map中。</p>
 <p>使用方法等到真正用到的时候再整理吧。这里有许多需要注意的地方，参照原文。</p>
 
@@ -1134,7 +1134,7 @@ table th:nth-of-type(4) {
       </div>
       <div class="site-state-item site-state-tags">
             <a href="/tags/">
-        <span class="site-state-item-count">58</span>
+        <span class="site-state-item-count">55</span>
         <span class="site-state-item-name">标签</span></a>
       </div>
   </nav>
@@ -1166,7 +1166,7 @@ table th:nth-of-type(4) {
 <div class="copyright">
   
   &copy; 
-  <span itemprop="copyrightYear">2024</span>
+  <span itemprop="copyrightYear">2026</span>
   <span class="with-love">
     <i class="fa fa-heart"></i>
   </span>

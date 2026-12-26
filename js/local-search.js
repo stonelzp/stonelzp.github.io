@@ -223,7 +223,8 @@ document.addEventListener('DOMContentLoaded', () => {
         datas = datas.filter(data => data.title).map(data => {
           data.title = data.title.trim();
           data.content = data.content ? data.content.trim().replace(/<[^>]+>/g, '') : '';
-          data.url = decodeURIComponent(data.url).replace(/\/{2,}/g, '/');
+          // Keep escaped path characters such as %23 in C# article URLs.
+          data.url = data.url.replace(/\/{2,}/g, '/');
           return data;
         });
         // Remove loading animation
