@@ -805,8 +805,8 @@
         <category>UnrealEngine4</category>
       </categories>
       <tags>
-        <tag>UE4</tag>
         <tag>C++</tag>
+        <tag>UE4</tag>
       </tags>
   </entry>
   <entry>
@@ -1207,8 +1207,8 @@
         <category>C++</category>
       </categories>
       <tags>
-        <tag>UE4</tag>
         <tag>C++</tag>
+        <tag>UE4</tag>
       </tags>
   </entry>
   <entry>
@@ -4522,8 +4522,8 @@ table th:nth-of-type(4) {
         <category>UnrealEngine4</category>
       </categories>
       <tags>
-        <tag>UE4</tag>
         <tag>C++</tag>
+        <tag>UE4</tag>
       </tags>
   </entry>
   <entry>
@@ -5882,8 +5882,7 @@ table th:nth-of-type(4) {
   <entry>
     <title>Hexo+Next博客修缮笔记</title>
     <url>/Hexo+Next-maintain-myblog-note/</url>
-    <content><![CDATA[<p>自从发现自己写的东西被人原封不动的复制粘贴扔到了CSDN之后，曾经一度想要废了这个博客，写博客对我来说就是一个记笔记的过程，记录自己工作中遇到的问题和解决过程，顺便写写自己的心得什么的，就是很随意。未想着给别人看，但是要是写的某一个地方帮上了某个地方的某个人也是好事情，哪怕不知道有没有，但也是一种安慰了。所以博客自建成起，就根本没设置什么自欺欺人的评论功能点赞功能。也没想着会有。</p>
-<p>但是整篇文章直接贴走，连个转载链接都不留是不是就有些过分了，生气不可避免了但是也只是只能无能狂怒了。去CSDN注册个账户举报？说到底对于我去CSDN注册账户这件事情都很抵触。算了，就算了吧。</p>
+    <content><![CDATA[<p>经过多次的环境变迁，为了能让博客环境迁移更无脑一些，多在这里写下更新的步骤。</p>
 <a id="more"></a>
 <h1 id="Overview"><a href="#Overview" class="headerlink" title="Overview"></a>Overview</h1><!--
 - 目录索引
@@ -5896,6 +5895,7 @@ table th:nth-of-type(4) {
 <li>2021/02/19 : 把博客的配置及源文件上传到了Github仓库分支方便多台PC整理博客</li>
 <li>2021/03/21 : 对新电脑上的博客重新配置遇到了好多问题</li>
 <li>2022/05/29 : 更改博客字体</li>
+<li>2024/11/15 : 更新工作流内容</li>
 </ul>
 <h2 id="代码部分"><a href="#代码部分" class="headerlink" title="代码部分"></a>代码部分</h2><p>果然UE4中的有些代码不会给你高亮，看起来就很不舒服，有时间填一下坑。</p>
 <h2 id="格式书写备忘"><a href="#格式书写备忘" class="headerlink" title="格式书写备忘"></a>格式书写备忘</h2><p>记不住全部的书写方式啊，主要还是记录的频率太低，经常会忘掉，把可能经常会用到的一些格式记录在这里。</p>
@@ -5978,7 +5978,34 @@ table th:nth-of-type(4) {
 <p>使用前提是定义好要索引的标题:<br><figure class="highlight plain"><table><tr><td class="code"><pre><span class="line">&lt;h1 id=&quot;loc_段落标题ID&quot;&gt;段落标题&lt;/h1&gt;</span><br></pre></td></tr></table></figure></p>
 <p>将段落标题加入到目录索引<br><figure class="highlight plain"><table><tr><td class="code"><pre><span class="line">[段落标题](@loc_段落标题ID) // 这里要@上面定义的ID</span><br></pre></td></tr></table></figure></p>
 <!-- # <h1 id="toc_1">关于博客构建</h1> -->
-<h1 id="关于博客构建"><a href="#关于博客构建" class="headerlink" title="关于博客构建"></a>关于博客构建</h1><h2 id="博文压缩"><a href="#博文压缩" class="headerlink" title="博文压缩"></a>博文压缩</h2><p>我之前貌似有整过这个叫做<code>gulp</code>的东西。而且连<code>gulpfile.js</code>这个文件也存在。</p>
+<h1 id="关于博客构建"><a href="#关于博客构建" class="headerlink" title="关于博客构建"></a>关于博客构建</h1><p>博客构建过程中遇到的问题</p>
+<h2 id="博客工作流"><a href="#博客工作流" class="headerlink" title="博客工作流"></a>博客工作流</h2><p>开发分支:</p>
+<table>
+<thead>
+<tr>
+<th>分支名称</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SourceBranch</td>
+<td>博客内容的源码分支。所有文章的修改都会提交到这个分支上</td>
+</tr>
+<tr>
+<td>master</td>
+<td>博客发布用的分支，使用发布命令自定上传，更新会有延迟</td>
+</tr>
+</tbody>
+</table>
+<p>操作流程：</p>
+<ol>
+<li><code>git pull origin SourceBranch</code> 更新源码分支内容，如果本地环境是最新则可以跳过</li>
+<li>添加或者修改 <strong>_post</strong> 下的博文源码，并保存</li>
+<li><code>hexo d -g -m &quot;comment&quot;</code> 更新并发布最新的博客内容（推荐加上浅显易懂的注释）到<strong>master</strong>分支</li>
+<li><code>git push origin SourceBranch</code> 将博文内容上传到云上保存</li>
+</ol>
+<h2 id="博文压缩"><a href="#博文压缩" class="headerlink" title="博文压缩"></a>博文压缩</h2><p>我之前貌似有整过这个叫做<code>gulp</code>的东西。而且连<code>gulpfile.js</code>这个文件也存在。</p>
 <p>因为用起来麻烦就忘了。</p>
 <p>执行</p>
 <p><code>hexo g &amp;&amp; gulp</code></p>
@@ -5992,7 +6019,7 @@ table th:nth-of-type(4) {
 <p>我加入了上面的代码，原先是什么都没有的…</p>
 <p>看了下效果，嗯，感觉什么都没变。</p>
 <p>寝るか</p>
-<h2 id="转移电脑的博客遇见的大坑"><a href="#转移电脑的博客遇见的大坑" class="headerlink" title="转移电脑的博客遇见的大坑"></a>转移电脑的博客遇见的大坑</h2><p>将自己的博客的内容转移到新的电脑遇见了不少的大坑，在这里稍作记录。</p>
+<h2 id="博客转移（物理意义上）"><a href="#博客转移（物理意义上）" class="headerlink" title="博客转移（物理意义上）"></a>博客转移（物理意义上）</h2><p>将自己的博客的内容转移到新的电脑遇见了不少的问题，在这里稍作记录。</p>
 <p>首先是如何使用双分支管理博客的源文件和生成的静态网页文件。<strong>SourceBranch</strong>用来管理博客的源文件，<strong>master</strong>则用来上传博客的静态文件。</p>
 <p>平常的工作流程一般是先<code>pull origin SourceBranch</code>，嘛如果有在两个电脑上进行更新的话。先对源文件及<code>source/_post</code>文件夹下面的源文件进行博文的添加和书写。其次是<code>hexo d -g -m &quot;comment&quot;</code>对源文件进行镜头网页的生成和网页部署，即生成网页并推送到Github上。最后则是将本地的<strong>SourceBranch</strong>的内容改动commit结束。</p>
 <p>前提是自己的部署Deploy文件会默认将部署推送到远程的<strong>master</strong>的分支上。</p>
@@ -8290,8 +8317,8 @@ table th:nth-of-type(4) {
         <category>C++</category>
       </categories>
       <tags>
-        <tag>UE4</tag>
         <tag>C++</tag>
+        <tag>UE4</tag>
       </tags>
   </entry>
   <entry>
@@ -8673,8 +8700,8 @@ table th:nth-of-type(4) {
         <category>UnrealEngine4</category>
       </categories>
       <tags>
-        <tag>UE4</tag>
         <tag>编程</tag>
+        <tag>UE4</tag>
       </tags>
   </entry>
   <entry>
@@ -8788,8 +8815,8 @@ table th:nth-of-type(4) {
         <category>UnrealEngine4</category>
       </categories>
       <tags>
-        <tag>UE4</tag>
         <tag>C++</tag>
+        <tag>UE4</tag>
       </tags>
   </entry>
   <entry>
@@ -8905,8 +8932,8 @@ table th:nth-of-type(4) {
         <category>UnrealEngine4</category>
       </categories>
       <tags>
-        <tag>UE4</tag>
         <tag>C++</tag>
+        <tag>UE4</tag>
       </tags>
   </entry>
   <entry>
@@ -8959,8 +8986,8 @@ table th:nth-of-type(4) {
         <category>UnrealEngine4</category>
       </categories>
       <tags>
-        <tag>UE4</tag>
         <tag>C++</tag>
+        <tag>UE4</tag>
       </tags>
   </entry>
   <entry>
@@ -9118,8 +9145,8 @@ table th:nth-of-type(4) {
         <category>UnrealEngine4</category>
       </categories>
       <tags>
-        <tag>UE4</tag>
         <tag>C++</tag>
+        <tag>UE4</tag>
       </tags>
   </entry>
   <entry>
@@ -9243,8 +9270,8 @@ table th:nth-of-type(4) {
         <category>UnrealEngine4</category>
       </categories>
       <tags>
-        <tag>UE4</tag>
         <tag>C++</tag>
+        <tag>UE4</tag>
       </tags>
   </entry>
   <entry>
@@ -9714,8 +9741,8 @@ table th:nth-of-type(4) {
         <category>UnrealEngine4</category>
       </categories>
       <tags>
-        <tag>UE4</tag>
         <tag>C++</tag>
+        <tag>UE4</tag>
       </tags>
   </entry>
   <entry>
@@ -10116,9 +10143,9 @@ table th:nth-of-type(4) {
         <category>UnrealEngine4</category>
       </categories>
       <tags>
-        <tag>UE4</tag>
         <tag>C++</tag>
         <tag>编程</tag>
+        <tag>UE4</tag>
       </tags>
   </entry>
   <entry>
