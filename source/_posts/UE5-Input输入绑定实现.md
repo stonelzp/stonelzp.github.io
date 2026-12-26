@@ -52,7 +52,7 @@ tags:
 参考链接：
 - [C++Is there a way to get input from actor that isn a pawn/character ?](https://answers.unrealengine.com/questions/181782/c-is-there-a-way-to-get-input-from-actor-that-isn.html)
 - [Check Keyboard Event in code](https://answers.unrealengine.com/questions/166084/check-keyboard-events-in-code.html)
-- [UE4-学习笔记之二](sirokuma.cc/?p=567)
+- [UE4-学习笔记之二](https://sirokuma.cc/?p=567)
     - 这篇文章感觉好厉害
 - [ InsideUE4 - GamePlay架构(四)Pawn](https://zhuanlan.zhihu.com/p/23321666)
     - 知乎文章，可以一看

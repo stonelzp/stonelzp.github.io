@@ -12,7 +12,7 @@ tags:
 
 <!--more-->
 
-- [Casting in Blueprint](api.unrealengine.com/INT/Engine/Blueprints/UserGuide/CastNodes/index.html)
+- [Casting in Blueprint](https://dev.epicgames.com/documentation/en-us/unreal-engine/blueprint-communications-in-unreal-engine#blueprint-casting)
 
 其中的一句话：
 > By using the Get Player Charactor node, then using a Cast To MyCharactor node(the special Charactor Blueprint), you can say if the Player Charactor is MyCharactor, let me access the Variables, Functions, Events or any other special functionality contained within that Blueprint.

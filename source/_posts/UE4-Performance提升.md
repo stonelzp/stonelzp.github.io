@@ -1160,7 +1160,7 @@ Helps know when to look into reducing
 # GPU Performance for Game Artists
 这是上面的视频里大力推荐的一篇文章。有时间我也得看一下，去理解一下整理一下。
 
-- [GPU Performance for Game Artists](www.fragmentbuffer.com/gpu-performance-for-game-artists/)
+- [GPU Performance for Game Artists](https://www.fragmentbuffer.com/gpu-performance-for-game-artists/)
 
 # Tech Art Aid videos on Youtube
 这个在油管上的视频我一直在看了，在这儿记录一下网址：

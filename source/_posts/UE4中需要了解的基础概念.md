@@ -32,7 +32,7 @@ tags:
     #include "MyAppUtilities.h"
     ...
     ```
-    - 定义需要使用的宏 预处理（[C++的预处理器需要了解一下](www.runoob.com/cplusplus/cpp-preprocessor.html)）
+    - 定义需要使用的宏 预处理（[C++的预处理器需要了解一下](https://www.runoob.com/cplusplus/cpp-preprocessor.html)）
     ```c++
     //一般常量居多？
     #define PI 3.1415926
@@ -325,7 +325,7 @@ int ClassExample::static_var = 4;
 使用哪一种方式见仁见智，有好处有坏处。根据情况使用。
 
 - [附上别人的博客链接: #pragma once与#ifndef解析](https://www.cnblogs.com/hokyhu/archive/2009/03/30/1425604.html)
-- [时间线比较新的分析: インクルードガードとpragma once](flast.hateblo.jp/entry/2015/12/05/000000)
+- [时间线比较新的分析: インクルードガードとpragma once](https://flast.hateblo.jp/entry/2015/12/05/000000)
 - [stackoverflow上关于上述两种方式的争论: #pragma once vs include guards?](https://stackoverflow.com/questions/1143936/pragma-once-vs-include-guards)
 
 ### C++中的类与结构体

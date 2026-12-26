@@ -58,7 +58,7 @@ NORETURN static void il2cpp_codegen_raise_exception (Il2CppCodeGenException *ex)
 这里有一篇介绍Swift的Attributes的文章[Swift - Attributes(@attribute) について 【編集中】](https://qiita.com/hayatan/items/fb875b24084e19cf484b)介绍了Swift中的修饰属性。
 
 ## noreturn in C++
-相比之下我更在意`noreturn`在`C++`中的作用。试着查了一下[What is the point of noreturn?](/questions/10538291/what-is-the-point-of-no)
+相比之下我更在意`noreturn`在`C++`中的作用。试着查了一下[What is the point of noreturn?](https://stackoverflow.com/questions/10538291/what-is-the-point-of-noreturn)
 
 字面意思看起来是:不返回函数的结果，没有返回值。但实际上跟`void funtion`还是有很大的区别。
 - `void function`运行会返回调用函数，只不过没有返回值。
